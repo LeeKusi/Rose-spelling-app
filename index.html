@@ -1091,10 +1091,56 @@ function initApp(){
 
 window.removeMissedWord = removeMissedWord; window.deleteUser = deleteUser; window.selectCategory = selectCategory; window.startGame = startGame; window.endGame = endGame; window.speakWord = speakWord; window.checkMatch = checkMatch; window.checkGap = checkGap; window.checkBee = checkBee; window.checkCrossword = checkCrossword; window.checkWSCell = checkWSCell; window.checkBalloon = checkBalloon; window.guessLetter = guessLetter; window.checkWC = checkWC; window.resetWC = resetWC; window.checkMissing = checkMissing;
 
+function initApp(){
+  const savedColor = localStorage.getItem('rose_color') || 'purple';
+  document.documentElement.setAttribute('data-theme-color', savedColor);
+
+  if (localStorage.getItem('rose_theme') === 'dark'){
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+
+  if (window.speechSynthesis){
+    window.speechSynthesis.getVoices();
+  }
+
+  if (isTeacher()){
+    document.getElementById('adminBadge')?.classList.remove('hidden');
+    document.getElementById('adminTabBtn')?.classList.remove('hidden');
+  } else {
+    document.getElementById('adminBadge')?.remove();
+    document.getElementById('adminTabBtn')?.remove();
+    document.getElementById('adminTab')?.remove();
+  }
+
+  window.removeMissedWord = removeMissedWord;
+  window.deleteUser = deleteUser;
+  window.selectCategory = selectCategory;
+  window.startGame = startGame;
+  window.endGame = endGame;
+  window.speakWord = speakWord;
+  window.checkMatch = checkMatch;
+  window.checkGap = checkGap;
+  window.checkBee = checkBee;
+  window.checkCrossword = checkCrossword;
+  window.checkWSCell = checkWSCell;
+  window.checkBalloon = checkBalloon;
+  window.guessLetter = guessLetter;
+  window.checkWC = checkWC;
+  window.resetWC = resetWC;
+  window.checkMissing = checkMissing;
+
+  updateAllStats();
+  updateUserList();
+  loadNewWord();
+  applySettings();
+  initChat();
+}
+
 function initChat(){
-  const c = document.getElementById('chatMessages');
-  if (c) c.innerHTML = `<div class="msg admin">👋 Welcome to Rose Spell Master! Ask your teacher if you need help.</div>`;
+  const chatMessages = document.getElementById('chatMessages');
+  if (chatMessages){
+    chatMessages.innerHTML =
+      '<div class="msg admin">👋 Welcome to Rose Spell Master! Ask your teacher if you need help.</div>';
+  }
 }
 </script>
-</body>
-</html>
